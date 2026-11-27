@@ -173,7 +173,11 @@ function Location(){
       <div><p className="section-kicker"><span/> Onde atendemos</p><h2 id="location-title">AÇAÍ NO<br/><em>RECIFE.</em></h2><p>Fale com a loja para confirmar se entregamos no seu bairro.</p><a className="btn btn-lime" href={whatsapp('Olá! A L’Açaí Delivery entrega no meu bairro?')} target="_blank" rel="noopener noreferrer"><WhatsAppIcon/> Consultar entrega</a></div>
       <dl className="location-list">
         <div><dt><MapPin size={21}/> Localização</dt><dd>{brand.location}<a className="under-link" href={brand.maps} target="_blank" rel="noopener noreferrer">Ver o bairro no mapa</a></dd></div>
-        <div><dt><Clock3 size={21}/> Horário divulgado</dt><dd>{brand.publishedHours}<small>Confirme o horário pelo WhatsApp.</small></dd></div>
+        <div><dt><Clock3 size={21}/> Horário de atendimento</dt>
+          {brand.publishedHours
+            ? <dd>{brand.publishedHours}<small>Confirme o horário pelo WhatsApp.</small></dd>
+            : <dd>Consulte o horário com a loja pelo WhatsApp.</dd>}
+        </div>
         <div><dt><Truck size={21}/> Entrega pela Brendi</dt><dd>{brand.courierEstimate} · pedido mínimo de {money(brand.minimumCents)}<small>Consulte taxas e retirada com a loja.</small></dd></div>
       </dl>
     </div>

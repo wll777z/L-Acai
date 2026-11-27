@@ -11,7 +11,9 @@ npm run build
 npm run preview
 ```
 
-O build fica em `dist/`. Em Vercel e Netlify, use `npm run build` e a saída `dist`. No GitHub Pages, envie `dist` como artefato de deploy do Pages. O Vite usa base relativa para servir também de um subdiretório.
+O build fica em `dist/`. Em Vercel e Netlify, use `npm run build` e a saída `dist`. O Vite usa base relativa para servir também de um subdiretório.
+
+O GitHub Pages publica os arquivos estáticos na raiz da branch `gh-pages`. Para atualizar a prévia pública, execute `VITE_PUBLIC_PREVIEW=true npm run build` e publique o conteúdo de `dist/` nessa branch, mantendo o arquivo `.nojekyll`. Essa opção direciona a consulta de horário ao WhatsApp enquanto o expediente aguarda confirmação.
 
 ## Configuração comercial
 

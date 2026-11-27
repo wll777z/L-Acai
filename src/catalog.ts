@@ -3,7 +3,7 @@ export const brand = {
   phone: '5581995436370',
   displayPhone: '(81) 99543-6370',
   location: 'Arruda, Recife–PE',
-  publishedHours: 'Quarta a domingo, das 15h30 às 23h30',
+  publishedHours: import.meta.env.VITE_PUBLIC_PREVIEW === 'true' ? null : 'Quarta a domingo, das 15h30 às 23h30',
   courierEstimate: '20 a 45 min',
   minimumCents: 1000,
   // CONFIRMAR: horário atual, endereço completo, retirada, bairros, taxas, tamanhos e preços.
