@@ -1,10 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import type { FormEvent, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { AnimatePresence, m, useReducedMotion } from 'motion/react';
 import { ArrowLeft, Check, Minus, Plus, ShoppingBag, Trash2, X, Pencil } from 'lucide-react';
-import { art, bases, brand, extrasLimit, flavors, ingredientArt, ingredientGroups, money, paidExtras, priceByProduct, sizes, whatsapp } from './catalog';
+import { art, bases, extrasLimit, flavors, ingredientArt, ingredientGroups, money, paidExtras, priceByProduct, sizes } from './catalog';
 import type { FlavorId, Size } from './catalog';
-import { WhatsAppIcon } from './Hero';
 
 export type OrderItem = {
   id:string;
@@ -16,7 +15,7 @@ export type OrderItem = {
 };
 
 export const productName = (item:OrderItem) => item.product==='custom'?'Açaí personalizado':`Açaí ${flavors.find(flavor=>flavor.id===item.product)?.name}`;
-const cartKey = 'lacai-order-v1';
+const cartKey = 'acai-demo-order-v1';
 const allExtras = ingredientGroups.flatMap(group => [...group.options]);
 const maxQuantity=30;
 
@@ -146,61 +145,14 @@ export function Cart({open, items, onClose, onEdit, onQuantity, onRemove, onClea
   onRemove:(id:string)=>void;
   onClear:()=>void;
 }) {
-  const [method,setMethod]=useState('Entrega');
-  const [details,setDetails]=useState({name:'',address:'',notes:''});
   const [confirmClear,setConfirmClear]=useState(false);
   const subtotal=priceSum(items);
-  const fee=method==='Retirada'?0:brand.deliveryFeeCents;
-  const total=subtotal===null || fee===null?null:subtotal+fee;
-  const below=method==='Entrega' && subtotal!==null && subtotal<brand.minimumCents;
-  function send(event:FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if(!items.length || below) return;
-    const fields=new FormData(event.currentTarget);
-    const name=String(fields.get('name')??'').trim();
-    const address=String(fields.get('address')??'').trim();
-    if(!name || (method==='Entrega' && !address)) {
-      const field=event.currentTarget.elements.namedItem(!name?'name':'address') as HTMLInputElement;
-      setDetails(current=>({...current,[!name?'name':'address']:''}));
-      field.value='';
-      field.reportValidity();
-      return;
-    }
-    const notes=String(fields.get('notes')??'').trim();
-    const products=items.map(item=>{
-      const included=item.extras.filter(extra=>!(extra in paidExtras));
-      const paid=item.extras.filter(extra=>extra in paidExtras);
-      return [
-        `• ${item.quantity}× ${productName(item)} (${item.size})`,
-        `  Base: ${item.base}`,
-        included.length?`  Acompanhamentos: ${included.join(', ')}`:'',
-        paid.length?`  Adicionais: ${paid.join(', ')}`:'',
-        `  Valor: ${priceText(price(item))}`,
-      ].filter(Boolean).join('\n');
-    });
-    const message=[
-      `PEDIDO PARA CONFIRMAR — ${brand.name}`,
-      `Cliente: ${name}`,
-      `Modalidade: ${method}${method==='Retirada'?' (sujeita à confirmação)':''}`,
-      address?`Endereço: ${address}`:'',
-      '',
-      ...products,
-      '',
-      `Subtotal: ${priceText(subtotal)}`,
-      method==='Entrega'?`Taxa de entrega: ${priceText(fee)}`:'',
-      `Total: ${priceText(total)}`,
-      notes?`Observações: ${notes}`:'',
-      '',
-      'Pode confirmar as opções disponíveis e o valor final, por favor?',
-    ].filter((line,index,array)=>line || array[index-1]).join('\n');
-    window.open(whatsapp(message),'_blank','noopener,noreferrer');
-  }
 
   return <Dialog open={open} onClose={()=>{setConfirmClear(false);onClose();}} label="Seu pedido" className="cart-dialog">
     <div className="cart-panel">
       <header className="cart-head"><h2>Seu pedido<span>.</span></h2><button type="button" className="icon-btn" aria-label="Fechar pedido" onClick={()=>{setConfirmClear(false);onClose();}}><X/></button></header>
       {items.length===0?<div className="empty-cart"><ShoppingBag size={40} strokeWidth={1.3}/><p>Seu pedido está vazio.</p><a href="#sabores" className="btn btn-lime" onClick={onClose}>Explorar sabores</a></div>:
-        <form className="cart-form" onSubmit={send}>
+        <div className="cart-form">
           <ul className="cart-items">{items.map(item=><li key={item.id} className="cart-item">
             <img src={art((item.product==='custom'?'original':item.product)+'-mini')} alt="" />
             <div className="cart-item-copy"><strong>{productName(item)}</strong><p>{item.size} · {item.base}</p>{item.extras.length>0 && <p>{item.extras.join(', ')}</p>}
@@ -211,20 +163,9 @@ export function Cart({open, items, onClose, onEdit, onQuantity, onRemove, onClea
             </div>
           </li>)}</ul>
           {confirmClear?<div className="clear-row"><span>Remover todos os itens?</span><button type="button" className="text-btn" onClick={()=>{onClear();setConfirmClear(false);}}>Sim, limpar</button><button type="button" className="text-btn" onClick={()=>setConfirmClear(false)}>Cancelar</button></div>:<button type="button" className="text-btn clear-btn" onClick={()=>setConfirmClear(true)}>Limpar pedido</button>}
-          <div className="cart-details">
-            <fieldset><legend>Como você quer receber?</legend><div className="option-row">
-              {['Entrega','Retirada'].map(option=><label className="option" key={option}><input type="radio" name="method" value={option} checked={method===option} onChange={()=>setMethod(option)}/><span>{option}</span></label>)}
-            </div></fieldset>
-            {method==='Retirada' && <p className="field-notice">Confirme com a loja se há retirada e o endereço atual.</p>}
-            <label className="field"><span>Seu nome</span><input name="name" value={details.name} onChange={event=>setDetails({...details,name:event.target.value})} autoComplete="name" required maxLength={70} placeholder="Nome completo"/></label>
-            {method==='Entrega' && <label className="field"><span>Endereço de entrega</span><input name="address" value={details.address} onChange={event=>setDetails({...details,address:event.target.value})} autoComplete="street-address" required maxLength={180} placeholder="Rua, número e bairro"/></label>}
-            <label className="field"><span>Observações <small>(opcional)</small></span><textarea name="notes" value={details.notes} onChange={event=>setDetails({...details,notes:event.target.value})} rows={2} maxLength={240} placeholder="Algum detalhe para o pedido?"/></label>
-          </div>
-          <dl className="cart-totals"><div><dt>Subtotal</dt><dd>{priceText(subtotal)}</dd></div>{method==='Entrega'&&<div><dt>Entrega</dt><dd>{priceText(fee)}</dd></div>}<div><dt>Total</dt><dd>{priceText(total)}</dd></div></dl>
-          {below && <p className="field-notice">O pedido mínimo para entrega é {money(brand.minimumCents)}.</p>}
-          <p className="cart-confirmation">A loja confirma disponibilidade e valores pelo WhatsApp.</p>
-          <button type="submit" className="btn btn-lime w-full" disabled={below}><WhatsAppIcon/> Enviar pelo WhatsApp</button>
-        </form>
+          <dl className="cart-totals"><div><dt>Subtotal</dt><dd>{priceText(subtotal)}</dd></div></dl>
+          <p className="cart-confirmation">Carrinho demonstrativo.</p>
+        </div>
       }
     </div>
   </Dialog>;

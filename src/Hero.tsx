@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, KeyboardEvent, PointerEvent } from 'react';
-import { ChevronLeft, ChevronRight, Pause, Play, ShoppingBag, MapPin, ArrowDown, Plus } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Pause, Play, ShoppingBag, ArrowDown, Plus } from 'lucide-react';
 import { gsap } from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { art, flavors, whatsapp } from './catalog';
+import { art, flavors } from './catalog';
 import type { Flavor } from './catalog';
 
 gsap.registerPlugin(useGSAP);
@@ -16,14 +16,7 @@ function sceneTheme(flavor: Flavor): CSSProperties {
 }
 
 export function Logo() {
-  return <span className="wordmark"><span className="wordmark-main">L’<i>Açaí</i><b>.</b></span><span className="wordmark-small">DELIVERY</span></span>;
-}
-
-export function WhatsAppIcon({ size = 18 }: { size?: number }) {
-  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M19.4 4.7a10 10 0 0 0-15.9 12l-1.3 4.9 5-1.3A10 10 0 0 0 19.4 4.7Z"/>
-    <path d="M9 7.4c-.5-.6-1.9-.2-2 1.2-.2 2.3 3.1 5.6 5.3 6.7 1.6.8 3 .8 3.8-.5.5-.8-.4-1-1.8-1.8-.6-.3-.8.7-1.5.7-1.1-.2-2.6-1.7-3-2.5-.3-.7.8-1.1.6-1.8L9 7.4Z"/>
-  </svg>;
+  return <span className="wordmark"><span className="wordmark-main">Açaí<b>.</b></span></span>;
 }
 
 function Preloader({ onReveal }: { onReveal:()=>void }) {
@@ -31,7 +24,7 @@ function Preloader({ onReveal }: { onReveal:()=>void }) {
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(() => {
     if (matchMedia(motionPreference).matches) return false;
-    try { return !sessionStorage.getItem('lacai-intro'); } catch { return true; }
+    try { return !sessionStorage.getItem('acai-demo-intro'); } catch { return true; }
   });
   useGSAP(() => {
     if (!visible) { onReveal(); return; }
@@ -49,7 +42,7 @@ function Preloader({ onReveal }: { onReveal:()=>void }) {
       if (finished) return;
       finished = true;
       setProgress(100);
-      try { sessionStorage.setItem('lacai-intro','1'); } catch { /* Storage may be disabled. */ }
+      try { sessionStorage.setItem('acai-demo-intro','1'); } catch { /* Storage may be disabled. */ }
       onReveal();
       timeline.play();
     };
@@ -98,7 +91,7 @@ function HeroScene({ flavor, first, active }: { flavor:Flavor; first:boolean; ac
     <div className="scene-inner">
       <div className="hero-copy">
         <p className="hero-tag"><span/>{flavor.tag}</p>
-        <h1 aria-label={`L’Açaí Delivery — ${flavor.title.join(' ')}`}>{flavor.title.map((line,i) => <span className="hero-line" key={line}><span className={i?'highlight':''}>{line}</span></span>)}</h1>
+        <h1 aria-label={`${flavor.title.join(' ')}`}>{flavor.title.map((line,i) => <span className="hero-line" key={line}><span className={i?'highlight':''}>{line}</span></span>)}</h1>
         <p className="hero-description">{flavor.description}</p>
         <div className="hero-actions">
           <a className="btn btn-lime" href="#monte"><ShoppingBag size={17}/> Peça seu açaí</a>
@@ -270,14 +263,13 @@ export function Hero() {
     return ()=>{delete document.documentElement.dataset.flavor;};
   },[flavor.id]);
   return <>
-    <section id="inicio" className="hero" style={sceneTheme(flavor)} ref={root} aria-roledescription="carrossel" aria-label="Sabores da L’Açaí Delivery"
+    <section id="inicio" className="hero" style={sceneTheme(flavor)} ref={root} aria-roledescription="carrossel" aria-label="Sabores de açaí"
       data-idle={visible && onscreen} onKeyDown={keyboard}
       onFocusCapture={() => setFocused(true)} onBlurCapture={e => { if(!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}
       onPointerEnter={e => { if(e.pointerType==='mouse') setHovered(true); }} onPointerLeave={() => setHovered(false)}
       onPointerDown={e => { if(e.pointerType==='touch') start.current={x:e.clientX,y:e.clientY}; }}
       onPointerUp={endSwipe} onPointerCancel={() => { start.current=null; }}>
       {flavors.map((item,index) => <HeroScene key={item.id} flavor={item} first={index===0} active={index===active}/>)}
-      <div className="hero-side" aria-hidden="true"><MapPin size={13}/> ARRUDA, RECIFE</div>
       <div className="slider-deck">
         <div className="slider-arrows">
           <button type="button" className="icon-btn" aria-label="Sabor anterior" onClick={() => go(active-1)}><ChevronLeft size={20}/></button>
@@ -299,5 +291,3 @@ export function Hero() {
     <Preloader onReveal={reveal}/>
   </>;
 }
-
-export const orderLink=whatsapp('Olá! Gostaria de fazer um pedido na L’Açaí Delivery.');
