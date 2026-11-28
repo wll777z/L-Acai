@@ -16,7 +16,7 @@ function sceneTheme(flavor: Flavor): CSSProperties {
 }
 
 export function Logo() {
-  return <span className="wordmark"><span className="wordmark-main">Açaí<b>.</b></span></span>;
+  return <span className="wordmark"><span className="wordmark-main">Açaí <b>WL.</b></span></span>;
 }
 
 function Preloader({ onReveal }: { onReveal:()=>void }) {
