@@ -56,7 +56,7 @@ function Header({count,onCart}: {count:number; onCart:()=>void}) {
   return <>
     <header ref={root} className={`header ${scrolled?'is-scrolled':''}`}>
       <div className="header-inner">
-        <a className="brand-link" href="#inicio" aria-label="Açaí WL, início"><Logo/></a>
+        <a className="brand-link" href="#inicio" aria-label="Açaí, início"><Logo/></a>
         <nav className="header-nav" aria-label="Menu principal">{nav.map(([id,label])=><a href={'#'+id} key={id} aria-current={active===id?'location':undefined}>{label}</a>)}</nav>
         <div className="header-actions">
           <button type="button" className="icon-btn header-bag" onClick={onCart} aria-label={`Abrir pedido, ${count} ${count===1?'item':'itens'}`}>
@@ -69,7 +69,7 @@ function Header({count,onCart}: {count:number; onCart:()=>void}) {
     </header>
     <Dialog open={open} onClose={()=>setOpen(false)} label="Menu de navegação" className="menu-dialog">
       <div className="menu-content">
-        <div className="menu-top"><a className="brand-link" href="#inicio" onClick={()=>setOpen(false)} aria-label="Açaí WL, início"><Logo/></a><button className="icon-btn" type="button" aria-label="Fechar menu" onClick={()=>setOpen(false)}><X size={25}/></button></div>
+        <div className="menu-top"><a className="brand-link" href="#inicio" onClick={()=>setOpen(false)} aria-label="Açaí, início"><Logo/></a><button className="icon-btn" type="button" aria-label="Fechar menu" onClick={()=>setOpen(false)}><X size={25}/></button></div>
         <nav aria-label="Menu principal">{nav.map(([id,label],i)=><a href={'#'+id} key={id} style={{'--order':i} as CSSProperties} aria-current={active===id?'location':undefined} onClick={()=>setOpen(false)}>{label}</a>)}</nav>
       </div>
     </Dialog>
@@ -169,7 +169,7 @@ function Promo(){
 function Footer(){
   return <footer className="footer"><div className="content-width">
     <div className="footer-main">
-      <a href="#inicio" aria-label="Açaí WL, início" className="footer-brand"><Logo/></a>
+      <a href="#inicio" aria-label="Açaí, início" className="footer-brand"><Logo/></a>
       <a href="#inicio" className="icon-btn back-top" aria-label="Voltar ao topo"><ArrowUp size={21}/></a>
     </div>
   </div></footer>;

@@ -1,4 +1,4 @@
-# Açaí WL
+# Modelo de site de açaí
 
 Landing page em React, TypeScript, Vite e Tailwind CSS, com GSAP, ScrollTrigger, Framer Motion e Lenis. A vitrine, a montagem de açaí e o carrinho são demonstrativos. Os itens do carrinho ficam no navegador.
 

@@ -97,7 +97,7 @@ img { display:block; max-width:100%; }
 .hero-cup,.hero-cup .floating { height:100%; position:relative; }
 .hero-cup img { position:relative; height:100%; width:100%; object-fit:contain; object-position:center; filter:drop-shadow(12px 21px 20px #22041b65); }
 .cup-brand { position:absolute; color:#fff3e8; top:52%; left:50%; rotate:0deg; transform:translateX(-50%) rotate(1deg); text-shadow:0 1px 3px #29063291; }
-.cup-brand .wordmark-main { font-size:clamp(22px,3vw,46px); }
+.cup-brand .wordmark-main { font-size:clamp(29px,4vw,64px); }
 .cup-brand .wordmark-small { font-size:clamp(6px,.6vw,10px); }
 .ingredient { position:absolute; }
 .ingredient-0 { opacity:.75; }
@@ -326,7 +326,7 @@ dialog::backdrop { background:#19051ac0; }
   .hero-art { top:128px; bottom:88px; width:min(100%,460px); right:auto; left:50%; transform:translateX(-50%); }
   .art-orbit { width:78%; max-height:100%; aspect-ratio:1; }
   .cup-position { height:97%; width:47%; }
-  .cup-brand .wordmark-main { font-size:clamp(18px,5.9vw,33px); }
+  .cup-brand .wordmark-main { font-size:clamp(26px,7.7vw,44px); }
   .cup-brand .wordmark-small { font-size:6px; margin-top:4px; }
   .art-spark { width:14px; }
   .ingredient-4 { margin-top:-6%; }
